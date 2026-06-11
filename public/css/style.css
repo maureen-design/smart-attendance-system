@@ -168,7 +168,7 @@ a:hover { color: var(--accent); }
   background: var(--primary);
   border-bottom: 3px solid var(--accent);
   padding: 0 1.25rem;
-  height: 60px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -187,9 +187,20 @@ a:hover { color: var(--accent); }
 }
 
 .navbar .brand-logo {
-  height: 34px;
+  height: 52px;
   width: auto;
-  border-radius: 4px;
+  border-radius: 10px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  filter: drop-shadow(0 0 8px rgba(30, 107, 255, 0.5))
+          drop-shadow(0 0 16px rgba(138, 43, 226, 0.3));
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.navbar .brand-logo:hover {
+  filter: drop-shadow(0 0 12px rgba(30, 107, 255, 0.7))
+          drop-shadow(0 0 20px rgba(138, 43, 226, 0.5));
+  transform: scale(1.05);
 }
 
 .navbar .brand-text {
@@ -566,6 +577,292 @@ tbody tr:hover {
 .badge-absent  { background: #fef2f2; color: var(--danger); }
 .badge-blocked { background: #fff7ed; color: var(--warning); }
 
+/* ===== Landing Page — Dark Hero Section ===== */
+.hero-section {
+  background: linear-gradient(135deg, #0A2540 0%, #0f3460 50%, #0A2540 100%);
+  padding: 4.5rem 1.5rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 45%, rgba(30, 107, 255, 0.12) 0%, rgba(138, 43, 226, 0.06) 25%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px;
+  filter: drop-shadow(0 0 25px rgba(30, 107, 255, 0.6))
+          drop-shadow(0 0 50px rgba(138, 43, 226, 0.4))
+          drop-shadow(0 0 80px rgba(255, 107, 0, 0.3))
+          drop-shadow(0 12px 40px rgba(0, 0, 0, 0.5));
+  animation: heroGlow 0.8s ease;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+@keyframes heroGlow {
+  from { opacity: 0; transform: scale(0.85); filter: drop-shadow(0 0 0 rgba(30,107,255,0)); }
+  to   { opacity: 1; transform: scale(1);    filter: drop-shadow(0 0 25px rgba(30,107,255,0.6))
+                                                    drop-shadow(0 0 50px rgba(138,43,226,0.4))
+                                                    drop-shadow(0 0 80px rgba(255,107,0,0.3))
+                                                    drop-shadow(0 12px 40px rgba(0,0,0,0.5)); }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-welcome {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  animation: heroFadeIn 0.7s ease 0.5s both;
+}
+
+/* Hero Brand Text — huge "SWAHILIPOТ HUB" */
+.hero-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  animation: heroFadeIn 0.7s ease 0.3s both;
+  flex-wrap: wrap;
+}
+
+.hero-brand-name {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(30, 107, 255, 0.5),
+               0 0 40px rgba(138, 43, 226, 0.3);
+}
+
+.hero-brand-hub {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  padding: 0.15rem 0.9rem;
+  border-radius: 10px;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4),
+              0 0 40px rgba(255, 107, 0, 0.2);
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.4rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  animation: heroFadeIn 0.7s ease 0.1s both;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: heroFadeIn 0.7s ease 0.2s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: heroFadeIn 0.7s ease 0.3s both;
+}
+
+.hero-buttons .btn-hero-primary {
+  background: #fff;
+  color: var(--primary);
+  padding: 0.75rem 2.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.hero-buttons .btn-hero-primary:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.3);
+}
+
+.hero-buttons .btn-hero-outline {
+  background: transparent;
+  color: #fff;
+  padding: 0.75rem 2.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.hero-buttons .btn-hero-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== Feature Cards Row (below hero) ===== */
+.feature-cards {
+  background: linear-gradient(180deg, #0c2e4e 0%, var(--bg-light) 100%);
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.feature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  animation: heroFadeIn 0.7s ease 0.4s both;
+}
+
+.feature-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 107, 0, 0.3);
+  transform: translateY(-4px);
+}
+
+.feature-card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.feature-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.feature-card-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.4;
+}
+
+/* ===== Back Arrow Link ===== */
+.back-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.back-arrow:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ===== Period Tabs (Analytics Overview) ===== */
+.period-tabs {
+  display: flex;
+  gap: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.period-tab {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-muted);
+  background: var(--bg-white);
+  border-right: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.period-tab:last-child { border-right: none; }
+
+.period-tab:hover {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.period-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===== Overview Stat Badges ===== */
+.overview-stat {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  min-width: 100px;
+}
+
+.overview-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.overview-stat-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.15rem;
+}
+
+.overview-stat-green .overview-stat-value { color: var(--success); }
+.overview-stat-orange .overview-stat-value { color: var(--warning); }
+
 /* ===== Utility Classes ===== */
 .text-center { text-align: center; }
 .text-muted  { color: var(--text-muted); font-size: 0.85rem; }
@@ -593,4 +890,13 @@ footer {
   .navbar .brand-text .brand-tagline { display: none; }
   table { font-size: 0.78rem; }
   th, td { padding: 0.5rem 0.5rem; }
+  .hero-section { padding: 3rem 1rem 2.5rem; }
+  .hero-logo { width: 160px; height: 160px; }
+  .hero-brand-name { font-size: 1.6rem; letter-spacing: 2px; }
+  .hero-brand-hub { font-size: 1.3rem; padding: 0.1rem 0.6rem; }
+  .hero-welcome { font-size: 0.85rem; letter-spacing: 1px; }
+  .hero-buttons .btn-hero-primary,
+  .hero-buttons .btn-hero-outline { padding: 0.65rem 1.5rem; font-size: 0.9rem; }
+  .feature-cards { padding: 1.5rem 1rem 2rem; }
+  .feature-cards-grid { grid-template-columns: 1fr; }
 }

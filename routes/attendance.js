@@ -45,9 +45,14 @@ router.post('/scan', async (req, res) => {
 
     if (logs.length === 0) {
       // --- CHECK-IN: No log yet today ---
+      // Flag as late if check-in is after 10:00 AM
+      const checkInHour = now.getHours();
+      const checkInMin  = now.getMinutes();
+      const isLate = (checkInHour > 10) || (checkInHour === 10 && checkInMin > 0);
+
       await pool.query(
-        'INSERT INTO attendance_logs (user_id, check_in_time, date, status) VALUES (?, ?, ?, ?)',
-        [userId, now, today, 'checked_in']
+        'INSERT INTO attendance_logs (user_id, check_in_time, date, status, is_late) VALUES (?, ?, ?, ?, ?)',
+        [userId, now, today, 'checked_in', isLate ? 1 : 0]
       );
 
       // --- Check for active announcements for this user's department ---
@@ -78,7 +83,9 @@ router.post('/scan', async (req, res) => {
       return res.json({
         success:      true,
         action:       'check_in',
-        message:      `Welcome, ${userName}! You are checked in.`,
+        message:      isLate
+          ? `Welcome, ${userName}! You are checked in. \u26a0\ufe0f Note: You arrived after 10:00 AM (late).`
+          : `Welcome, ${userName}! You are checked in.`,
         announcement: announcement || null
       });
 

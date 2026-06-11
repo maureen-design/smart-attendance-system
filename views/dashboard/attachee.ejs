@@ -7,16 +7,17 @@
     <p>Department: <span class="badge badge-in">Attachee</span></p>
   </div>
 
-  <!-- Absence Approval Notifications -->
+  <!-- Absence Approval Notifications (shown once, then auto-dismissed) -->
   <% if (recentReviews && recentReviews.length > 0) { %>
     <% recentReviews.forEach(r => { %>
       <div class="flash <%= r.status === 'Approved' ? 'flash-success' : 'flash-error' %>" style="display: flex; align-items: center; gap: 0.5rem;">
         <strong><%= r.status === 'Approved' ? '✅' : '❌' %></strong>
-        <span>
+        <span style="flex: 1;">
           Your <strong><%= r.absence_type %></strong> leave request for 
           <strong><%= new Date(r.date).toLocaleDateString() %></strong> 
           has been <strong><%= r.status.toLowerCase() %></strong> by your supervisor.
         </span>
+        <button class="flash-dismiss" onclick="this.parentElement.remove()">&times;</button>
       </div>
     <% }) %>
   <% } %>

@@ -1,30 +1,37 @@
 <%- include('partials/header') %>
 
-<div class="container text-center" style="margin-top: 3rem;">
-  <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🔷 Swahilipot Hub</h1>
-  <p style="font-size: 1.1rem; color: var(--gray); margin-bottom: 2rem;">
-    Smart Attendance & Resource Management System
-  </p>
-
-  <div class="card" style="max-width: 360px; margin: 0 auto;">
-    <h2>Get Started</h2>
-    <p class="text-muted mb-2">Register once. Scan forever.</p>
-    <a href="/auth/login"    class="btn btn-primary btn-block mb-1">Login</a>
-    <a href="/auth/register" class="btn btn-outline btn-block">Create Account</a>
+<!-- Hero Gateway — Logo is the star -->
+<div class="hero-section">
+  <img src="/images/logo.png" alt="Swahilipot Hub" class="hero-logo"
+       onerror="this.style.display='none';">
+  <div class="hero-brand">
+    <span class="hero-brand-name">SWAHILIPOТ</span>
+    <span class="hero-brand-hub">HUB</span>
   </div>
+  <p class="hero-welcome">Smart Attendance Portal</p>
+  <div class="hero-buttons">
+    <a href="/auth/login" class="btn-hero-primary">Login</a>
+    <a href="/auth/register" class="btn-hero-outline">Register</a>
+  </div>
+</div>
 
-  <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <div class="card" style="flex: 1; min-width: 150px;">
-      <h3>📋 Check In</h3>
-      <p class="text-muted">Scan the door QR code to clock in instantly.</p>
+<!-- Feature Cards -->
+<div class="feature-cards">
+  <div class="feature-cards-grid">
+    <div class="feature-card">
+      <span class="feature-card-icon">📋</span>
+      <div class="feature-card-title">Check In</div>
+      <div class="feature-card-desc">Scan the door QR code to clock in instantly.</div>
     </div>
-    <div class="card" style="flex: 1; min-width: 150px;">
-      <h3>📝 Report</h3>
-      <p class="text-muted">Submit daily progress with quick-tag challenges.</p>
+    <div class="feature-card">
+      <span class="feature-card-icon">📝</span>
+      <div class="feature-card-title">Reports</div>
+      <div class="feature-card-desc">Submit daily progress with quick-tag challenges.</div>
     </div>
-    <div class="card" style="flex: 1; min-width: 150px;">
-      <h3>📊 Track</h3>
-      <p class="text-muted">Supervisors export CSV reports with one click.</p>
+    <div class="feature-card">
+      <span class="feature-card-icon">👥</span>
+      <div class="feature-card-title">User Management</div>
+      <div class="feature-card-desc">Supervisors track attendance and manage teams.</div>
     </div>
   </div>
 </div>

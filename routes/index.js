@@ -34,16 +34,26 @@ router.get('/dashboard', requireAuth, async (req, res) => {
         pendingAbsences 
       });
     }
-    // For attachees/members/staff: fetch recently reviewed absence notifications
+    // For attachees/members/staff: fetch only un-notified absence reviews (show once)
     const pool = require('../config/db');
     const [recentReviews] = await pool.query(`
-      SELECT al.absence_type, al.date, al.status, al.reason
+      SELECT al.id, al.absence_type, al.date, al.status, al.reason
       FROM absence_logs al
       WHERE al.user_id = ?
         AND al.status IN ('Approved', 'Rejected')
+        AND al.notified = FALSE
       ORDER BY al.id DESC
       LIMIT 3
     `, [user.id]);
+
+    // Mark these as notified so they don't show again
+    if (recentReviews.length > 0) {
+      const ids = recentReviews.map(r => r.id);
+      await pool.query(
+        `UPDATE absence_logs SET notified = TRUE WHERE id IN (?)`,
+        [ids]
+      );
+    }
 
     return res.render('dashboard/attachee', {
       pageTitle: 'My Dashboard',
@@ -60,17 +70,47 @@ router.get('/live', requireAuth, requireRole('admin', 'supervisor'), async (req,
   try {
     const pool = require('../config/db');
     const today = new Date().toISOString().slice(0, 10);
+    const filterDept = req.query.department || '';
+    const filterLate = req.query.late === '1';
+
+    // Build dynamic WHERE clause
+    let where = "WHERE a.date = ? AND a.status = 'checked_in'";
+    const params = [today];
+
+    if (filterDept) {
+      where += ' AND u.department_id = ?';
+      params.push(parseInt(filterDept));
+    }
+    if (filterLate) {
+      where += ' AND a.is_late = TRUE';
+    }
 
     const [rows] = await pool.query(`
-      SELECT u.name, u.department_id, d.department_name, a.check_in_time
+      SELECT u.name, u.department_id, d.department_name,
+             a.check_in_time, a.is_late
       FROM attendance_logs a
       JOIN users u ON a.user_id = u.id
       LEFT JOIN departments d ON u.department_id = d.id
-      WHERE a.date = ? AND a.status = 'checked_in'
-      ORDER BY a.check_in_time DESC
-    `, [today]);
+      ${where}
+      ORDER BY a.is_late DESC, a.check_in_time DESC
+    `, params);
 
-    res.render('dashboard/live', { pageTitle: 'Live — Who\'s In', rows });
+    // Get all departments for filter dropdown
+    const [departments] = await pool.query(
+      'SELECT id, department_name FROM departments ORDER BY department_name'
+    );
+
+    // Count late arrivals
+    const lateCount = rows.filter(r => r.is_late).length;
+
+    res.render('dashboard/live', {
+      pageTitle: 'Live \u2014 Who\'s In',
+      rows,
+      departments,
+      filterDept,
+      filterLate,
+      lateCount
+    });
   } catch (err) {
     console.error('Live dashboard error:', err);
     res.status(500).render('errors/500', { pageTitle: 'Error', message: err.message });
@@ -149,6 +189,53 @@ router.get('/dashboard/analytics', requireAuth, requireRole('admin', 'supervisor
       : 0;
     const topChallenge = sortedChallenges.length > 0 ? sortedChallenges[0].label : 'None reported';
 
+    // ── Attendance Overview: Daily / Weekly / Monthly ──
+    const period = req.query.period || 'daily';  // daily | weekly | monthly
+
+    // Calculate date range based on period
+    let startDate, endDate, periodLabel;
+    const now = new Date();
+
+    if (period === 'weekly') {
+      // Monday of this week
+      const dayOfWeek = now.getDay();
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
+      startDate = monday.toISOString().slice(0, 10);
+      endDate = today;
+      periodLabel = 'This Week';
+    } else if (period === 'monthly') {
+      startDate = today.slice(0, 8) + '01'; // 1st of current month
+      endDate = today;
+      periodLabel = 'This Month';
+    } else {
+      startDate = today;
+      endDate = today;
+      periodLabel = 'Today';
+    }
+
+    // Fetch attendance records for the selected period
+    const [overviewRows] = await pool.query(`
+      SELECT u.name, d.department_name,
+             a.date, a.check_in_time, a.check_out_time, a.status, a.is_late,
+             TIMEDIFF(a.check_out_time, a.check_in_time) AS hours_logged
+      FROM attendance_logs a
+      JOIN users u ON a.user_id = u.id
+      LEFT JOIN departments d ON u.department_id = d.id
+      WHERE a.date BETWEEN ? AND ?
+      ORDER BY a.date DESC, a.check_in_time DESC
+      LIMIT 200
+    `, [startDate, endDate]);
+
+    // Summary stats for the period
+    const overviewTotal  = overviewRows.length;
+    const overviewLate   = overviewRows.filter(r => r.is_late).length;
+    const overviewOnTime = overviewTotal - overviewLate;
+    const uniqueDays     = [...new Set(overviewRows.map(r => {
+      const d = new Date(r.date);
+      return d.toISOString().slice(0, 10);
+    }))].length;
+
     res.render('dashboard/analytics', {
       pageTitle: 'System Analytics',
       totalRegistered,
@@ -157,7 +244,15 @@ router.get('/dashboard/analytics', requireAuth, requireRole('admin', 'supervisor
       topChallenge,
       deptStats,
       deptTotals,
-      sortedChallenges
+      sortedChallenges,
+      // Attendance overview
+      period,
+      periodLabel,
+      overviewRows,
+      overviewTotal,
+      overviewLate,
+      overviewOnTime,
+      uniqueDays
     });
   } catch (err) {
     console.error('Analytics error:', err);

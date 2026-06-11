@@ -58,6 +58,82 @@
     </div>
 
   </div>
+
+  <!-- Attendance Overview Section -->
+  <div class="card" style="margin-top: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+      <h3 style="margin-bottom: 0;">📋 Attendance Overview</h3>
+      <div class="period-tabs">
+        <a href="/dashboard/analytics?period=daily" class="period-tab <%= period === 'daily' ? 'active' : '' %>">Daily</a>
+        <a href="/dashboard/analytics?period=weekly" class="period-tab <%= period === 'weekly' ? 'active' : '' %>">Weekly</a>
+        <a href="/dashboard/analytics?period=monthly" class="period-tab <%= period === 'monthly' ? 'active' : '' %>">Monthly</a>
+      </div>
+    </div>
+
+    <p class="text-muted mb-1">Showing: <strong><%= periodLabel %></strong></p>
+
+    <!-- Summary Badges -->
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+      <div class="overview-stat">
+        <span class="overview-stat-value"><%= overviewTotal %></span>
+        <span class="overview-stat-label">Total Records</span>
+      </div>
+      <div class="overview-stat overview-stat-green">
+        <span class="overview-stat-value"><%= overviewOnTime %></span>
+        <span class="overview-stat-label">On Time</span>
+      </div>
+      <div class="overview-stat overview-stat-orange">
+        <span class="overview-stat-value"><%= overviewLate %></span>
+        <span class="overview-stat-label">Late Arrivals</span>
+      </div>
+      <div class="overview-stat">
+        <span class="overview-stat-value"><%= uniqueDays %></span>
+        <span class="overview-stat-label">Day(s) Covered</span>
+      </div>
+    </div>
+
+    <% if (overviewRows.length === 0) { %>
+      <p class="text-muted text-center" style="padding: 1.5rem 0;">No attendance records for this period.</p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Date</th>
+              <th>Check In</th>
+              <th>Check Out</th>
+              <th>Hours</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% overviewRows.forEach(r => { %>
+              <tr>
+                <td><%= r.name %></td>
+                <td><%= r.department_name || '—' %></td>
+                <td><%= new Date(r.date).toLocaleDateString('en-KE', { day: 'numeric', month: 'short' }) %></td>
+                <td><%= r.check_in_time ? new Date(r.check_in_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—' %></td>
+                <td><%= r.check_out_time ? new Date(r.check_out_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—' %></td>
+                <td><%= r.hours_logged || '—' %></td>
+                <td>
+                  <% if (r.is_late) { %>
+                    <span class="badge badge-blocked">⏰ Late</span>
+                  <% } else { %>
+                    <span class="badge badge-in">✓ On Time</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <% if (overviewRows.length >= 200) { %>
+        <p class="text-muted mt-1" style="font-size: 0.78rem;">Showing first 200 records. Narrow your view for more detail.</p>
+      <% } %>
+    <% } %>
+  </div>
 </div>
 
 <!-- Chart.js CDN -->
