@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+
+<div class="container text-center">
+  <h2>Scan to Check In / Check Out</h2>
+  <p class="text-muted mb-2">Tap the button below to toggle your attendance.</p>
+
+  <div class="card" style="max-width: 400px; margin: 0 auto;">
+    <p style="font-size: 2rem;">📱</p>
+    <p><strong>OR</strong></p>
+    <p class="text-muted">Scan the door QR code with your phone camera</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=<%= qrToken %>" 
+         alt="Your QR Code" style="margin: 1rem 0; border: 2px solid var(--border); border-radius: 8px;">
+    <p class="text-muted" style="font-size: 0.8rem;">Your personal QR token (for verification)</p>
+  </div>
+
+  <form id="scanForm" action="/attendance/scan" method="POST" class="mt-2">
+    <input type="hidden" name="qr_token" value="<%= qrToken %>">
+    <button type="submit" class="btn btn-primary btn-block" id="scanBtn">
+      🔄 Tap to Check In
+    </button>
+  </form>
+
+  <a href="/dashboard" class="btn btn-outline mt-1">← Back to Dashboard</a>
+</div>
+
+<!-- Announcement Modal -->
+<div class="modal-overlay" id="announcementModal">
+  <div class="modal-box">
+    <h3>📢 Notice</h3>
+    <h4 id="noticeTitle" style="margin-bottom: 0.5rem;"></h4>
+    <p id="noticeMessage" style="color: var(--gray); margin-bottom: 1rem;"></p>
+    <button onclick="document.getElementById('announcementModal').classList.remove('active')" 
+            class="btn btn-primary">Dismiss</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('scanForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('scanBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Processing...';
+
+    try {
+      const res = await fetch('/attendance/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ qr_token: '<%= qrToken %>' })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        btn.textContent = data.action === 'check_in' ? '✅ Checked In!' : '✅ Checked Out!';
+        
+        if (data.announcement) {
+          document.getElementById('noticeTitle').textContent = data.announcement.title;
+          document.getElementById('noticeMessage').textContent = data.announcement.message;
+          document.getElementById('announcementModal').classList.add('active');
+        }
+
+        if (data.action === 'check_out' && data.redirectTo) {
+          setTimeout(() => { window.location.href = data.redirectTo; }, 1500);
+        } else if (data.action === 'check_in') {
+          setTimeout(() => { window.location.href = '/dashboard'; }, 2000);
+        }
+      } else {
+        btn.textContent = '⚠ ' + data.message;
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = '🔄 Tap to Check In'; }, 3000);
+      }
+    } catch (err) {
+      btn.textContent = '❌ Scan failed. Try again.';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = '🔄 Tap to Check In'; }, 3000);
+    }
+  });
+</script>
+
+<%- include('../partials/footer') %>

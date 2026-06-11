@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<div class="container text-center" style="margin-top: 3rem;">
+  <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🔷 Swahilipot Hub</h1>
+  <p style="font-size: 1.1rem; color: var(--gray); margin-bottom: 2rem;">
+    Smart Attendance & Resource Management System
+  </p>
+
+  <div class="card" style="max-width: 360px; margin: 0 auto;">
+    <h2>Get Started</h2>
+    <p class="text-muted mb-2">Register once. Scan forever.</p>
+    <a href="/auth/login"    class="btn btn-primary btn-block mb-1">Login</a>
+    <a href="/auth/register" class="btn btn-outline btn-block">Create Account</a>
+  </div>
+
+  <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <div class="card" style="flex: 1; min-width: 150px;">
+      <h3>📋 Check In</h3>
+      <p class="text-muted">Scan the door QR code to clock in instantly.</p>
+    </div>
+    <div class="card" style="flex: 1; min-width: 150px;">
+      <h3>📝 Report</h3>
+      <p class="text-muted">Submit daily progress with quick-tag challenges.</p>
+    </div>
+    <div class="card" style="flex: 1; min-width: 150px;">
+      <h3>📊 Track</h3>
+      <p class="text-muted">Supervisors export CSV reports with one click.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

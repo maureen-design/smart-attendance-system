@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card">
+    <h2>Welcome, <%= user.name %></h2>
+    <p class="text-muted">My Dashboard</p>
+    <p>Department: <span class="badge badge-in">Attachee</span></p>
+  </div>
+
+  <!-- Absence Approval Notifications -->
+  <% if (recentReviews && recentReviews.length > 0) { %>
+    <% recentReviews.forEach(r => { %>
+      <div class="flash <%= r.status === 'Approved' ? 'flash-success' : 'flash-error' %>" style="display: flex; align-items: center; gap: 0.5rem;">
+        <strong><%= r.status === 'Approved' ? '✅' : '❌' %></strong>
+        <span>
+          Your <strong><%= r.absence_type %></strong> leave request for 
+          <strong><%= new Date(r.date).toLocaleDateString() %></strong> 
+          has been <strong><%= r.status.toLowerCase() %></strong> by your supervisor.
+        </span>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1rem;">
+    <a href="/attendance/scan" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📋 Scan to Check In</h3>
+      <p class="text-muted">Scan the door QR or tap to toggle.</p>
+    </a>
+    <a href="/attendance/history" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📅 My History</h3>
+      <p class="text-muted">View past attendance records.</p>
+    </a>
+    <a href="/reports/daily" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📝 Daily Report</h3>
+      <p class="text-muted">Submit today's progress.</p>
+    </a>
+    <a href="/absence/submit" class="card" style="text-decoration: none; color: inherit;">
+      <h3>🚫 Report Absence</h3>
+      <p class="text-muted">Sick, exam, or emergency.</p>
+    </a>
+    <a href="/announcements" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📢 Notices</h3>
+      <p class="text-muted">View announcements.</p>
+    </a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

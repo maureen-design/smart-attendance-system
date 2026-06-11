@@ -1,0 +1,122 @@
+<%- include('../partials/header') %>
+
+<style>
+  .user-table { width: 100%; font-size: 0.82rem; }
+  .user-table th { white-space: nowrap; }
+  .user-table td { vertical-align: middle; }
+  .user-table .role-form { display: flex; gap: 0.3rem; align-items: center; }
+  .user-table .role-form select { padding: 0.25rem 0.4rem; font-size: 0.8rem; border-radius: 4px; border: 1px solid var(--border); }
+  .user-table .role-form button { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+  .badge-active { background: #e6f4ea; color: var(--success); }
+  .badge-inactive { background: #fce8e6; color: var(--danger); }
+  .search-bar {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .search-bar:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-bg); }
+  .user-count { font-size: 0.8rem; color: var(--gray); margin-bottom: 0.5rem; }
+</style>
+
+<div class="container" style="max-width: 800px;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <h2>👥 Manage Users</h2>
+      <p class="text-muted">View, edit roles, and manage account status</p>
+    </div>
+    <a href="/dashboard" class="btn btn-outline btn-sm">← Dashboard</a>
+  </div>
+
+  <!-- Search Bar -->
+  <input type="text" id="userSearch" class="search-bar" placeholder="🔍 Search by name, email, department, or role...">
+  <p class="user-count" id="userCount"><%= users.length %> user(s) registered</p>
+
+  <!-- User Table -->
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="table-wrap">
+      <table class="user-table" id="userTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr>
+              <td>
+                <strong><%= u.name %></strong>
+                <% if (u.id === user.id) { %> <span class="text-muted" style="font-size: 0.7rem;">(you)</span> <% } %>
+              </td>
+              <td><%= u.email %></td>
+              <td><%= u.department_name || '—' %></td>
+              <td>
+                <!-- Role change form -->
+                <form action="/supervisor/users/update-role/<%= u.id %>" method="POST" class="role-form">
+                  <select name="role">
+                    <% roles.forEach(r => { %>
+                      <option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>>
+                        <%= r.charAt(0).toUpperCase() + r.slice(1) %>
+                      </option>
+                    <% }) %>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm" title="Update role">✓</button>
+                </form>
+              </td>
+              <td>
+                <span class="badge <%= u.is_active ? 'badge-active' : 'badge-inactive' %>">
+                  <%= u.is_active ? 'Active' : 'Blocked' %>
+                </span>
+              </td>
+              <td>
+                <% if (u.id !== user.id) { %>
+                  <form action="/supervisor/users/toggle-status/<%= u.id %>" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-sm <%= u.is_active ? 'btn-danger' : 'btn-success' %>"
+                            onclick="return confirm('<%= u.is_active ? 'Block' : 'Activate' %> this user?')">
+                      <%= u.is_active ? '🚫 Block' : '✅ Activate' %>
+                    </button>
+                  </form>
+                <% } else { %>
+                  <span class="text-muted" style="font-size: 0.75rem;">Self</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% if (users.length === 0) { %>
+    <div class="card text-center" style="margin-top: 1rem;">
+      <p class="text-muted">No users registered yet.</p>
+    </div>
+  <% } %>
+</div>
+
+<!-- Client-side search filter -->
+<script>
+  document.getElementById('userSearch').addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#userTable tbody tr');
+    let visible = 0;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const match = text.includes(query);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    document.getElementById('userCount').textContent = visible + ' of <%= users.length %> user(s) shown';
+  });
+</script>
+
+<%- include('../partials/footer') %>

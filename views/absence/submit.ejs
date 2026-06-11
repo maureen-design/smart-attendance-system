@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card" style="max-width: 480px; margin: 0 auto;">
+    <h2>🚫 Report Absence</h2>
+    <p class="text-muted mb-2">Let your supervisor know you won't be around.</p>
+
+    <form action="/absence/submit" method="POST">
+      <div class="form-group">
+        <label for="absence_type">Absence Type *</label>
+        <select id="absence_type" name="absence_type" required>
+          <option value="">— Select —</option>
+          <option value="sick">Sick Leave</option>
+          <option value="exam">Exam Leave</option>
+          <option value="emergency">Emergency</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="date">Date *</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label for="reason">Reason (optional)</label>
+        <textarea id="reason" name="reason" placeholder="Brief explanation..." style="min-height: 60px;"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Submit</button>
+    </form>
+  </div>
+
+  <a href="/dashboard" class="btn btn-outline mt-1" style="display: block; text-align: center;">← Back to Dashboard</a>
+</div>
+
+<%- include('../partials/footer') %>

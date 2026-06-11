@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+    <h2>📋 Notice Board</h2>
+    <% if (user.role === 'admin' || user.role === 'supervisor') { %>
+      <a href="/announcements/create" class="btn btn-primary btn-sm">+ New Notice</a>
+    <% } %>
+  </div>
+
+  <% if (announcements.length === 0) { %>
+    <p class="text-muted text-center mt-2">No active announcements.</p>
+  <% } else { %>
+    <% announcements.forEach(a => { %>
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap;">
+          <div>
+            <h3 style="color: var(--dark); margin-bottom: 0.25rem;"><%= a.title %></h3>
+            <p><%= a.message %></p>
+            <p class="text-muted" style="font-size: 0.8rem;">
+              Target: <strong><%= a.target_department %></strong> 
+              &nbsp;|&nbsp; Posted: <%= new Date(a.created_at).toLocaleDateString() %>
+              <% if (a.expiry_date) { %>
+                &nbsp;|&nbsp; Expires: <%= new Date(a.expiry_date).toLocaleDateString() %>
+              <% } %>
+            </p>
+          </div>
+          <% if (user.role === 'admin' || user.role === 'supervisor') { %>
+            <form action="/announcements/<%= a.id %>/deactivate" method="POST" style="margin-left: 1rem;">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <a href="/dashboard" class="btn btn-outline mt-1">← Back to Dashboard</a>
+</div>
+
+<%- include('../partials/footer') %>

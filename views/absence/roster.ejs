@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <h2 style="margin-bottom: 1rem;">🚫 Absence Roster — <%= today %></h2>
+
+  <% if (absences.length === 0) { %>
+    <p class="text-muted text-center">No absences reported today.</p>
+  <% } else { %>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Department</th>
+              <th>Type</th>
+              <th>Reason</th>
+              <th>Reported At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% absences.forEach(a => { %>
+              <tr>
+                <td><%= a.name %></td>
+                <td><%= a.email %></td>
+                <td><%= a.department_name || '—' %></td>
+                <td>
+                  <span class="badge badge-absent"><%= a.absence_type.charAt(0).toUpperCase() + a.absence_type.slice(1) %></span>
+                </td>
+                <td><%= a.reason || '—' %></td>
+                <td><%= new Date(a.created_at).toLocaleTimeString() %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted mt-1"><%= absences.length %> person(s) absent today.</p>
+    </div>
+  <% } %>
+
+  <a href="/dashboard" class="btn btn-outline mt-1">← Back to Dashboard</a>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %> — Swahilipot Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <a href="/dashboard" class="brand">
+    <img src="/images/logo.png" alt="Swahilipot Hub" class="brand-logo"
+         onerror="this.style.display='none'; this.nextElementSibling.querySelector('.brand-name').textContent='🔷 Swahilipot Hub';">
+    <span class="brand-text">
+      <span class="brand-name">Swahilipot Hub</span>
+      <span class="brand-tagline">Smart Attendance Portal</span>
+    </span>
+  </a>
+  <div class="nav-links">
+    <% if (user) { %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/attendance/scan">Scan</a>
+      <a href="/attendance/history">History</a>
+      <a href="/absence/submit">Report Absence</a>
+      <% if (user.role === 'admin' || user.role === 'supervisor') { %>
+        <a href="/live">Live</a>
+        <a href="/dashboard/analytics">📊 Analytics</a>
+        <a href="/supervisor/users">👥 Users</a>
+        <a href="/announcements">Notices</a>
+        <a href="/reports/all">Reports</a>
+      <% } %>
+      <a href="/auth/logout" class="logout">Logout</a>
+    <% } else { %>
+      <a href="/auth/login">Login</a>
+      <a href="/auth/register">Register</a>
+    <% } %>
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Flash Messages -->
+<% if (error) { %>
+  <div class="flash flash-error">
+    <span><%= error %></span>
+    <button class="flash-dismiss" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>
+<% if (success) { %>
+  <div class="flash flash-success">
+    <span><%= success %></span>
+    <button class="flash-dismiss" onclick="this.parentElement.remove()">&times;</button>
+  </div>
+<% } %>
+
+<!-- Theme Toggle Script -->
+<script>
+  (function() {
+    const toggle = document.getElementById('themeToggle');
+    const icon   = document.getElementById('themeIcon');
+
+    // Load saved preference (default: light)
+    const saved = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    icon.textContent = saved === 'dark' ? '☀️' : '🌙';
+
+    toggle.addEventListener('click', function() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      icon.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+  })();
+</script>

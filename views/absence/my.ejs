@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <h2 style="margin-bottom: 1rem;">🚫 My Absences</h2>
+
+  <% if (absences.length === 0) { %>
+    <p class="text-muted text-center">No absence records.</p>
+  <% } else { %>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% absences.forEach(a => { %>
+              <tr>
+                <td><%= new Date(a.date).toLocaleDateString() %></td>
+                <td>
+                  <span class="badge badge-absent"><%= a.absence_type.charAt(0).toUpperCase() + a.absence_type.slice(1) %></span>
+                </td>
+                <td>
+                  <% if (a.status === 'Pending') { %>
+                    <span class="badge" style="background: #feefe3; color: var(--warning);">Pending</span>
+                  <% } else if (a.status === 'Approved') { %>
+                    <span class="badge badge-in">Approved</span>
+                  <% } else { %>
+                    <span class="badge" style="background: #fce8e6; color: var(--danger);">Rejected</span>
+                  <% } %>
+                </td>
+                <td><%= a.reason || '—' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>
+
+  <a href="/dashboard" class="btn btn-outline mt-1">← Back to Dashboard</a>
+</div>
+
+<%- include('../partials/footer') %>

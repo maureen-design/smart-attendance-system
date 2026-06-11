@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card">
+    <h2>Welcome, <%= user.name %></h2>
+    <p class="text-muted">Supervisor Dashboard</p>
+    <p>Role: <span class="badge badge-in"><%= user.role %></span></p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1rem;">
+    <a href="/live" class="card" style="text-decoration: none; color: inherit;">
+      <h3>👥 Who's In Now</h3>
+      <p class="text-muted">See who's currently checked in.</p>
+    </a>
+    <a href="/dashboard/analytics" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📊 System Analytics</h3>
+      <p class="text-muted">Charts & insights overview.</p>
+    </a>
+    <a href="/supervisor/users" class="card" style="text-decoration: none; color: inherit;">
+      <h3>👥 Manage Users</h3>
+      <p class="text-muted">Roles, access & account status.</p>
+    </a>
+    <a href="/reports/all" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📊 All Reports</h3>
+      <p class="text-muted">View and export daily logs.</p>
+    </a>
+    <a href="/announcements/create" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📢 Post Notice</h3>
+      <p class="text-muted">Send targeted announcements.</p>
+    </a>
+    <a href="/attendance/door-qr" class="card" style="text-decoration: none; color: inherit;">
+      <h3>🚪 Door QR Code</h3>
+      <p class="text-muted">Print for entrance door.</p>
+    </a>
+    <a href="/absence/roster" class="card" style="text-decoration: none; color: inherit;">
+      <h3>🚫 Absence Roster</h3>
+      <p class="text-muted">Today's absence notes.</p>
+    </a>
+    <a href="/reports/export" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📥 Export CSV</h3>
+      <p class="text-muted">Download all reports.</p>
+    </a>
+    <a href="/announcements" class="card" style="text-decoration: none; color: inherit;">
+      <h3>📋 Notice Board</h3>
+      <p class="text-muted">View active announcements.</p>
+    </a>
+  </div>
+
+  <!-- Incoming Absence Exception Tickets -->
+  <% if (pendingAbsences && pendingAbsences.length > 0) { %>
+    <div class="card" style="margin-top: 1.5rem; border-left: 4px solid var(--warning);">
+      <h2>🎫 Incoming Absence Exception Tickets</h2>
+      <p class="text-muted mb-1"><%= pendingAbsences.length %> pending request(s) awaiting your review.</p>
+
+      <% pendingAbsences.forEach(a => { %>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <strong><%= a.name %></strong> 
+            <span class="text-muted">— <%= a.department_name || 'No Dept' %></span>
+            <br>
+            <span class="text-muted" style="font-size: 0.8rem;">
+              Type: <strong><%= a.absence_type %></strong> | Date: <%= new Date(a.date).toLocaleDateString() %>
+              <% if (a.reason) { %> | Note: <%= a.reason.substring(0, 50) %><%= a.reason.length > 50 ? '...' : '' %><% } %>
+            </span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <form action="/absence/review/<%= a.id %>" method="POST" style="display: inline;">
+              <input type="hidden" name="status" value="Approved">
+              <button type="submit" class="btn btn-success btn-sm">✓ Approve</button>
+            </form>
+            <form action="/absence/review/<%= a.id %>" method="POST" style="display: inline;">
+              <input type="hidden" name="status" value="Rejected">
+              <button type="submit" class="btn btn-danger btn-sm">✗ Reject</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="card" style="margin-top: 1.5rem; border-left: 4px solid var(--success);">
+      <h3>✓ No Pending Absence Requests</h3>
+      <p class="text-muted">All absence tickets have been reviewed.</p>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card" style="max-width: 400px; margin: 2rem auto;">
+    <h2 class="text-center">Login</h2>
+    <form action="/auth/login" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+    <p class="text-center text-muted mt-2">
+      Don't have an account? <a href="/auth/register">Register here</a>.
+    </p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

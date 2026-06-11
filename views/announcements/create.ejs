@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2>📢 Post Announcement</h2>
+    <form action="/announcements/create" method="POST">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" placeholder="e.g. System Maintenance Tomorrow" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" placeholder="Full announcement details..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="target_department">Target Department</label>
+        <select id="target_department" name="target_department">
+          <option value="All">All Departments</option>
+          <% departments.forEach(d => { %>
+            <option value="<%= d.department_name %>"><%= d.department_name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="expiry_date">Expiry Date (optional)</label>
+        <input type="date" id="expiry_date" name="expiry_date">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Post Notice</button>
+    </form>
+  </div>
+
+  <a href="/announcements" class="btn btn-outline mt-1" style="display: block; text-align: center;">← Back to Board</a>
+</div>
+
+<%- include('../partials/footer') %>

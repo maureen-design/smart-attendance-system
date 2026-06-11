@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+
+<style>
+  @media print {
+    .navbar, .no-print, .flash { display: none !important; }
+    body { background: #fff; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+  }
+
+  .door-qr-card {
+    background: #fff;
+    border: 3px solid #1a73e8;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    max-width: 480px;
+    margin: 1.5rem auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .door-qr-card .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .door-qr-card .logo-area .logo-icon {
+    font-size: 2rem;
+  }
+
+  .door-qr-card .logo-area h1 {
+    font-size: 1.4rem;
+    color: #1a73e8;
+    margin: 0;
+  }
+
+  .door-qr-card .tagline {
+    color: #5f6368;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .door-qr-card .qr-wrapper {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: inline-block;
+    margin: 0 auto;
+  }
+
+  .door-qr-card .qr-wrapper img {
+    display: block;
+    width: 280px;
+    height: 280px;
+  }
+
+  .door-qr-card .instruction {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #202124;
+  }
+
+  .door-qr-card .sub-instruction {
+    color: #5f6368;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .door-qr-card .url-text {
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #aaa;
+    word-break: break-all;
+  }
+
+  .door-qr-card .divider {
+    border-top: 1px dashed #dadce0;
+    margin: 1.5rem 0;
+  }
+
+  .door-qr-card .footer-note {
+    font-size: 0.75rem;
+    color: #5f6368;
+  }
+</style>
+
+<div class="container">
+  <!-- Screen-only controls -->
+  <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>🚪 Door QR Code Generator</h2>
+    <div style="display: flex; gap: 0.5rem;">
+      <a href="/dashboard" class="btn btn-outline btn-sm">← Dashboard</a>
+      <button onclick="window.print()" class="btn btn-primary btn-sm">🖨️ Print This</button>
+    </div>
+  </div>
+
+  <p class="text-muted no-print" style="margin-bottom: 1rem;">
+    Print this QR code and stick it at the entrance door. Members scan it to check in and out.
+  </p>
+
+  <!-- Printable QR Card -->
+  <div class="door-qr-card">
+    <div class="logo-area">
+      <span class="logo-icon">🔷</span>
+      <h1>Swahilipot Hub</h1>
+    </div>
+    <p class="tagline">Smart Attendance System</p>
+
+    <div class="qr-wrapper">
+      <img src="<%= qrDataUrl %>" alt="Door QR Code">
+    </div>
+
+    <p class="instruction">📱 Scan to Check In / Check Out</p>
+    <p class="sub-instruction">Point your phone camera at this code</p>
+
+    <div class="divider"></div>
+
+    <p class="footer-note">
+      One scan = Check In &nbsp;|&nbsp; Scan again = Check Out<br>
+      Powered by Swahilipot Hub Attendance System
+    </p>
+  </div>
+
+  <!-- Screen-only info -->
+  <div class="card no-print" style="margin-top: 1.5rem;">
+    <h3>ℹ️ How it works</h3>
+    <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--gray);">
+      <li>The QR code links to: <code><%= scanUrl %></code></li>
+      <li>When a user scans it, their phone opens the check-in page</li>
+      <li>Their personal QR token is auto-filled from their session</li>
+      <li>First scan of the day = Check In, second scan = Check Out</li>
+      <li>Print this page (Ctrl+P) and stick it at the door</li>
+    </ul>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card">
+    <h2>📝 Daily Progress Report</h2>
+    <p class="text-muted mb-2">Fill in your day's work before you leave.</p>
+
+    <form action="/reports/daily" method="POST">
+      <input type="hidden" name="attendance_log_id" value="<%= logId %>">
+
+      <div class="form-group">
+        <label for="tasks_completed">Tasks Completed Today *</label>
+        <textarea id="tasks_completed" name="tasks_completed" 
+                  placeholder="Describe what you worked on today..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Challenges Faced (tap all that apply)</label>
+        <div class="tag-group">
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="Network Outage"> Network Outage</label>
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="Power Blackout"> Power Blackout</label>
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="Software Bug"> Software Bug</label>
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="Missing Resources"> Missing Resources</label>
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="Communication Gap"> Communication Gap</label>
+          <label class="tag-chip"><input type="checkbox" name="quick_challenges" value="No Challenges"> No Challenges</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="custom_challenges">Additional Notes (optional)</label>
+        <textarea id="custom_challenges" name="custom_challenges" 
+                  placeholder="Describe any other blockers..." style="min-height: 60px;"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="progress_status">Overall Progress</label>
+        <select id="progress_status" name="progress_status" required>
+          <option value="">— Select —</option>
+          <option value="completed">Completed</option>
+          <option value="in_progress">In Progress</option>
+          <option value="blocked">Blocked</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success btn-block">Submit Report</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

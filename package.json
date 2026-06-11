@@ -1,0 +1,33 @@
+{
+  "name": "swahilipot-attendance",
+  "version": "1.0.0",
+  "description": "Smart Attendance & Resource Management System for Swahilipot Hub",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "cron:checkout": "node cron/autoCheckout.js"
+  },
+  "keywords": [
+    "attendance",
+    "QR",
+    "swahilipot"
+  ],
+  "author": "Data & Dev Team — Swahilipot Hub",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.0",
+    "mysql2": "^3.11.0",
+    "node-cron": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

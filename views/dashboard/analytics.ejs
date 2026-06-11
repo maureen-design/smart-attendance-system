@@ -1,0 +1,156 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="max-width: 800px;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <h2>📊 System Analytics</h2>
+      <p class="text-muted">Real-time insights for today, <%= new Date().toLocaleDateString('en-KE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+    </div>
+    <a href="/dashboard" class="btn btn-outline btn-sm">← Back</a>
+  </div>
+
+  <!-- Quick Stats Row -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin: 1rem 0;">
+    <div class="card" style="text-align: center; border-top: 3px solid var(--primary);">
+      <p class="text-muted" style="font-size: 0.75rem;">Total Registered</p>
+      <p style="font-size: 1.8rem; font-weight: 700; color: var(--primary);"><%= totalRegistered %></p>
+    </div>
+    <div class="card" style="text-align: center; border-top: 3px solid var(--success);">
+      <p class="text-muted" style="font-size: 0.75rem;">Present Today</p>
+      <p style="font-size: 1.8rem; font-weight: 700; color: var(--success);"><%= presentCount %></p>
+    </div>
+    <div class="card" style="text-align: center; border-top: 3px solid var(--warning);">
+      <p class="text-muted" style="font-size: 0.75rem;">Attendance Rate</p>
+      <p style="font-size: 1.8rem; font-weight: 700; color: var(--warning);"><%= attendanceRate %>%</p>
+    </div>
+    <div class="card" style="text-align: center; border-top: 3px solid var(--danger);">
+      <p class="text-muted" style="font-size: 0.75rem;">Top Challenge</p>
+      <p style="font-size: 0.9rem; font-weight: 600; color: var(--danger); margin-top: 0.5rem;"><%= topChallenge %></p>
+    </div>
+  </div>
+
+  <!-- Charts Grid -->
+  <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem;">
+
+    <!-- Card 1: Today's Attendance Pulse -->
+    <div class="card">
+      <h3>🟢 Today's Attendance Pulse</h3>
+      <p class="text-muted mb-1">Present vs Absent breakdown for today</p>
+      <div style="max-width: 300px; margin: 0 auto;">
+        <canvas id="attendanceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Card 2: Department Check-In Rate -->
+    <div class="card">
+      <h3>🏢 Department Check-In Rate</h3>
+      <p class="text-muted mb-1">How many from each department showed up today</p>
+      <canvas id="deptChart" style="max-height: 300px;"></canvas>
+    </div>
+
+    <!-- Card 3: Top Challenges This Week -->
+    <div class="card">
+      <h3>⚠️ Top Challenges This Week</h3>
+      <p class="text-muted mb-1">Most reported blockers from daily reports</p>
+      <div style="max-width: 400px; margin: 0 auto;">
+        <canvas id="challengesChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // ── Data from Express ──
+  const presentCount  = <%= presentCount %>;
+  const absentCount   = <%= Math.max(totalRegistered - presentCount, 0) %>;
+
+  const deptLabels    = <%- JSON.stringify(deptStats.map(d => d.department_name)) %>;
+  const deptPresent   = <%- JSON.stringify(deptStats.map(d => d.present_count)) %>;
+  const deptTotal     = <%- JSON.stringify(deptTotals.map(d => d.total_count)) %>;
+
+  const challengeLabels = <%- JSON.stringify(sortedChallenges.map(c => c.label)) %>;
+  const challengeCounts = <%- JSON.stringify(sortedChallenges.map(c => c.count)) %>;
+
+  // ── Color Palette ──
+  const colors = ['#1a73e8', '#0d904f', '#e37400', '#d93025', '#7b61ff', '#00897b'];
+
+  // ── Chart 1: Attendance Doughnut ──
+  new Chart(document.getElementById('attendanceChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Present', 'Absent'],
+      datasets: [{
+        data: [presentCount, absentCount],
+        backgroundColor: ['#0d904f', '#dadce0'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // ── Chart 2: Department Bar Chart ──
+  new Chart(document.getElementById('deptChart'), {
+    type: 'bar',
+    data: {
+      labels: deptLabels,
+      datasets: [
+        {
+          label: 'Present Today',
+          data: deptPresent,
+          backgroundColor: '#1a73e8',
+          borderRadius: 4
+        },
+        {
+          label: 'Total Members',
+          data: deptTotal,
+          backgroundColor: '#dadce0',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+      },
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // ── Chart 3: Challenges Pie Chart ──
+  if (challengeLabels.length > 0) {
+    new Chart(document.getElementById('challengesChart'), {
+      type: 'pie',
+      data: {
+        labels: challengeLabels,
+        datasets: [{
+          data: challengeCounts,
+          backgroundColor: colors,
+          borderWidth: 1,
+          borderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 11 } } }
+        }
+      }
+    });
+  } else {
+    document.getElementById('challengesChart').parentElement.innerHTML =
+      '<p class="text-muted" style="text-align:center; padding: 2rem 0;">No challenges reported this week.</p>';
+  }
+</script>
+
+<%- include('../partials/footer') %>

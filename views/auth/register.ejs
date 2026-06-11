@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+  <div class="card" style="max-width: 480px; margin: 1.5rem auto;">
+    <h2 class="text-center">Create Account</h2>
+    <p class="text-center text-muted mb-2">Register once. Scan forever.</p>
+
+    <form action="/auth/register" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="07XX XXX XXX">
+      </div>
+      <div class="form-group">
+        <label for="role">I am a... *</label>
+        <select id="role" name="role" required>
+          <option value="">— Select your role —</option>
+          <option value="visitor">Visitor</option>
+          <option value="member">Member</option>
+          <option value="attachee">Attachee / Trainee</option>
+          <option value="staff">Staff</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="department_id">Department (for Attachees & Staff)</label>
+        <select id="department_id" name="department_id">
+          <option value="">— N/A or Select —</option>
+          <% departments.forEach(d => { %>
+            <option value="<%= d.id %>"><%= d.department_name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="institution_school">University / School</label>
+        <input type="text" id="institution_school" name="institution_school" placeholder="e.g. Technical University of Mombasa">
+      </div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" name="password" placeholder="Min. 6 characters" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="password_confirm">Confirm Password *</label>
+        <input type="password" id="password_confirm" name="password_confirm" placeholder="Re-enter password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+
+    <p class="text-center text-muted mt-2">
+      Already have an account? <a href="/auth/login">Login here</a>.
+    </p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
