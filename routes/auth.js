@@ -106,6 +106,10 @@ router.post('/register', async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 12);
     const qrToken = uuidv4();
 
+    // Security: Only allow public roles — supervisor/admin can only be granted by existing supervisors
+    const ALLOWED_PUBLIC_ROLES = ['visitor', 'member', 'attachee', 'staff'];
+    const safeRole = ALLOWED_PUBLIC_ROLES.includes(role) ? role : 'attachee';
+
     await pool.query(
       `INSERT INTO users (name, email, phone, password_hash, role, department_id, institution_school, qr_token)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -114,7 +118,7 @@ router.post('/register', async (req, res) => {
         email,
         phone || null,
         passwordHash,
-        role || 'attachee',
+        safeRole,
         department_id ? parseInt(department_id) : null,
         institution_school || null,
         qrToken
