@@ -1,6 +1,8 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
+const isRemote = process.env.DB_HOST && process.env.DB_HOST !== 'localhost';
+
 const pool = mysql.createPool({
   host:     process.env.DB_HOST || 'localhost',
   port:     process.env.DB_PORT || 3306,
@@ -10,7 +12,8 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  ssl: isRemote ? { rejectUnauthorized: false } : false
 });
 
 // Quick health check on startup (optional — logs a warning if DB is unreachable)
