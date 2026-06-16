@@ -55,7 +55,9 @@ router.post('/login', async (req, res) => {
     };
 
     req.session.success = `Welcome back, ${user.name}!`;
-    return res.redirect('/dashboard');
+    const returnTo = req.session.returnTo || '/dashboard';
+    delete req.session.returnTo;
+    return res.redirect(returnTo);
 
   } catch (err) {
     console.error('Login error:', err);

@@ -9,6 +9,8 @@ function requireAuth(req, res, next) {
   if (req.session.user) {
     return next();
   }
+  // Remember where the user was trying to go so we can redirect after login
+  req.session.returnTo = req.originalUrl;
   req.session.error = 'Please log in first.';
   return res.redirect('/auth/login');
 }

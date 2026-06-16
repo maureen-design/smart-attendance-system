@@ -6,11 +6,11 @@
 
   <div class="card" style="max-width: 400px; margin: 0 auto;">
     <p style="font-size: 2rem;">📱</p>
-    <p><strong>OR</strong></p>
-    <p class="text-muted">Scan the door QR code with your phone camera</p>
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=<%= qrToken %>" 
-         alt="Your QR Code" style="margin: 1rem 0; border: 2px solid var(--border); border-radius: 8px;">
-    <p class="text-muted" style="font-size: 0.8rem;">Your personal QR token (for verification)</p>
+    <p><strong>Scan this QR with your phone camera</strong></p>
+    <p class="text-muted">Or tap the button below to check in/out</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=<%= encodeURIComponent(scanUrl) %>" 
+         alt="Check-In QR Code" style="margin: 1rem 0; border: 2px solid var(--border); border-radius: 8px;">
+    <p class="text-muted" style="font-size: 0.8rem;">Opens the check-in page on any device</p>
   </div>
 
   <form id="scanForm" action="/attendance/scan" method="POST" class="mt-2">

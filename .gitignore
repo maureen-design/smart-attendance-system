@@ -19,3 +19,9 @@ npm-debug.log*
 # Screenshots
 *.png
 !public/images/*.png
+
+# Deployment helpers (contain credentials)
+aiven-import.sql
+import-to-aiven.js
+reset-cloud-password.js
+database-export.sql

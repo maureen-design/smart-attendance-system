@@ -10,9 +10,12 @@ const QRCode  = require('qrcode');
 
 // --- QR Scan page (the "door" — attachee scans here) ---
 router.get('/scan', requireAuth, (req, res) => {
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  const scanUrl = `${baseUrl}/attendance/scan`;
   res.render('attendance/scan', {
     pageTitle: 'Scan to Check In/Out',
-    qrToken:   req.session.user.qr_token
+    qrToken:   req.session.user.qr_token,
+    scanUrl:   scanUrl
   });
 });
 
