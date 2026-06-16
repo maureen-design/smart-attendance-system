@@ -22,6 +22,9 @@ const supervisorRoutes    = require('./routes/supervisor');
 
 const app = express();
 
+// Trust reverse proxy (Render) so req.protocol returns https
+app.set('trust proxy', 1);
+
 // ---------------------------------------------------------------------------
 // Session store (MySQL-backed — survives server restarts)
 // ---------------------------------------------------------------------------
